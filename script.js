@@ -249,9 +249,11 @@ function getTimesForDate(dateString, barbeiro) {
     if ((barbTrim === "Yann" || barbTrim === "Rafael") && diaSem === 1) return []; 
 
     const config = jornadaBarbeiros[barbTrim] || { inicio: 10, fim: 19 };
+    const ehQuiSexSab = diaSem === 4 || diaSem === 5 || diaSem === 6;
+    const horaInicio = ehQuiSexSab ? 9 : config.inicio;
     
     let horarios = [];
-    let currentMin = config.inicio * 60;
+    let currentMin = horaInicio * 60;
     let endMin = (config.fim * 60) + 30; 
     
     while (currentMin <= endMin) {
