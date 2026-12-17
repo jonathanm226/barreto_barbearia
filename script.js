@@ -23,9 +23,9 @@ let enviandoAgendamento = false;
 
 // Define a jornada de trabalho padrão de cada barbeiro
 const jornadaBarbeiros = {
-    "Matheus": { inicio: 10, fim: 19 },
-    "Yann": { inicio: 10, fim: 19 },
-    "Rafael": { inicio: 10, fim: 19 }
+    "Matheus": { inicio: 10, fim: 21 },
+    "Yann": { inicio: 10, fim: 21 },
+    "Rafael": { inicio: 10, fim: 21 }
 };
 
 // Horários de almoço fixos que são bloqueados automaticamente
@@ -248,13 +248,13 @@ function getTimesForDate(dateString, barbeiro) {
     if (barbTrim === "Matheus" && diaSem === 3) return []; 
     if ((barbTrim === "Yann" || barbTrim === "Rafael") && diaSem === 1) return []; 
 
-    const config = jornadaBarbeiros[barbTrim] || { inicio: 10, fim: 19 };
+    const config = jornadaBarbeiros[barbTrim] || { inicio: 10, fim: 21 };
     const ehQuiSexSab = diaSem === 4 || diaSem === 5 || diaSem === 6;
     const horaInicio = ehQuiSexSab ? 9 : config.inicio;
     
     let horarios = [];
     let currentMin = horaInicio * 60;
-    let endMin = (config.fim * 60) + 30; 
+    let endMin = config.fim * 60; 
     
     while (currentMin <= endMin) {
         const horaStr = fromMin(currentMin);
